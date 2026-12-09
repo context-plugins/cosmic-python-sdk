@@ -1,0 +1,34 @@
+from __future__ import annotations
+
+from typing import Any
+
+from typing_extensions import NotRequired, TypedDict
+
+from ..core import UNSET, Optional, SdkBaseModel
+from .metafield import Metafield, MetafieldDict
+
+
+class BucketsObjectTypesRequestUpdateObjectType(SdkBaseModel):
+    title: Optional[str] = UNSET
+    singular: Optional[str] = UNSET
+    slug: Optional[str] = UNSET
+    singleton: Optional[bool] = UNSET
+    emoji: Optional[str] = UNSET
+    metafields: Optional[list[Metafield]] = UNSET
+    options: Optional[dict[str, Any]] = UNSET
+    localization: Optional[bool] = UNSET
+    locales: Optional[list[str]] = UNSET
+    priority_locale: Optional[str] = UNSET
+
+
+class BucketsObjectTypesRequestUpdateObjectTypeDict(TypedDict):
+    title: NotRequired[str]
+    singular: NotRequired[str]
+    slug: NotRequired[str]
+    singleton: NotRequired[bool]
+    emoji: NotRequired[str]
+    metafields: NotRequired[list[MetafieldDict]]
+    options: NotRequired[dict[str, Any]]
+    localization: NotRequired[bool]
+    locales: NotRequired[list[str]]
+    priority_locale: NotRequired[str]

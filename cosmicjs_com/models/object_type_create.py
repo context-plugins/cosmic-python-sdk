@@ -1,0 +1,36 @@
+from __future__ import annotations
+
+from typing import Any
+
+from typing_extensions import NotRequired, TypedDict
+
+from ..core import UNSET, Optional, SdkBaseModel
+from .metafield import Metafield, MetafieldDict
+
+
+class ObjectTypeCreate(SdkBaseModel):
+    title: str
+    singular: Optional[str] = UNSET
+    slug: Optional[str] = UNSET
+    """Derived from ``title`` when omitted."""
+
+    singleton: Optional[bool] = UNSET
+    emoji: Optional[str] = UNSET
+    metafields: Optional[list[Metafield]] = UNSET
+    options: Optional[dict[str, Any]] = UNSET
+    localization: bool = False
+    locales: Optional[list[str]] = UNSET
+    priority_locale: Optional[str] = UNSET
+
+
+class ObjectTypeCreateDict(TypedDict):
+    title: str
+    singular: NotRequired[str]
+    slug: NotRequired[str]
+    singleton: NotRequired[bool]
+    emoji: NotRequired[str]
+    metafields: NotRequired[list[MetafieldDict]]
+    options: NotRequired[dict[str, Any]]
+    localization: NotRequired[bool]
+    locales: NotRequired[list[str]]
+    priority_locale: NotRequired[str]
