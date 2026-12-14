@@ -1,8 +1,8 @@
-# Cosmicjs Com SDK
+# Cosmic SDK
 
 [![Built with APIMatic][apimatic-badge]][apimatic-url] [![License: MIT][license-badge]][license-url] [![Python 3.10+][python-badge]][python-url]
 
-The Cosmicjs Com SDK for Python provides access to the [Cosmicjs Com REST APIs](https://www.cosmicjs.com/docs/api) from Python applications.
+The Cosmic SDK for Python provides access to the [Cosmic REST APIs](https://www.cosmicjs.com/docs/api) from Python applications.
 
 > [!TIP]
 > **Looking for a specific signature, model, enum, or error type?** This SDK ships a generated
@@ -33,7 +33,7 @@ Be aware of one quirk when probing this host: an unrecognized path under `/v3` c
 
 ## Installation
 
-Add the Python SDK to your project from its folder, with whichever package manager your project uses. Give each tool a path containing a slash, such as `../cosmicjs-com` — a bare folder name is looked up on PyPI instead, and resolves to whatever project holds that name there:
+Add the Python SDK to your project from its folder, with whichever package manager your project uses. Give each tool a path containing a slash, such as `../cosmic` — a bare folder name is looked up on PyPI instead, and resolves to whatever project holds that name there:
 
 ```bash
 pip install <path-to-sdk>
@@ -53,36 +53,36 @@ poetry add <path-to-sdk>
 
 ### Synchronous client
 
-Construct `CosmicjsComClient` with keyword arguments, and call `close()` when you are done. Every argument is optional; the full list is in the [SDK map](sdk-map.md).
+Construct `CosmicClient` with keyword arguments, and call `close()` when you are done. Every argument is optional; the full list is in the [SDK map](sdk-map.md).
 
 ```python
-from cosmicjs_com import CosmicjsComClient
+from cosmic import CosmicClient
 
-client = CosmicjsComClient(read_key="YOUR_API_KEY", write_key="YOUR_BEARER_TOKEN")
+client = CosmicClient(read_key="YOUR_API_KEY", write_key="YOUR_BEARER_TOKEN")
 
 # TODO: call endpoints here -- see api-reference.md
 
 client.close()
 ```
 
-Alternatively, scope it -- `with CosmicjsComClient(...) as client:` closes the pool on exit; see [Best Practices](#best-practices).
+Alternatively, scope it -- `with CosmicClient(...) as client:` closes the pool on exit; see [Best Practices](#best-practices).
 
-`Client` is exported as an alias of `CosmicjsComClient`, so `from cosmicjs_com import Client` also works.
+`Client` is exported as an alias of `CosmicClient`, so `from cosmic import Client` also works.
 
 The SDK accepts every model-typed input in two interchangeable spellings, both type-checked: the typed model, or a plain dict with the same keys -- the `OrDict` and `Model | ModelDict` unions in the [SDK map](sdk-map.md). Pick whichever suits the call site: the dict form needs no import, while the model form adds a keyword-checked constructor and editor completion.
 
 ### Asynchronous client
 
-`AsyncCosmicjsComClient` mirrors `CosmicjsComClient` with **identical method names**, and every endpoint method is a coroutine. It takes the same arguments, with some differences -- for example, the transport argument is `custom_async_http_client`.
+`AsyncCosmicClient` mirrors `CosmicClient` with **identical method names**, and every endpoint method is a coroutine. It takes the same arguments, with some differences -- for example, the transport argument is `custom_async_http_client`.
 
 ```python
 from asyncio import run
 
-from cosmicjs_com import AsyncCosmicjsComClient
+from cosmic import AsyncCosmicClient
 
 
 async def main() -> None:
-    client = AsyncCosmicjsComClient(read_key="YOUR_API_KEY", write_key="YOUR_BEARER_TOKEN")
+    client = AsyncCosmicClient(read_key="YOUR_API_KEY", write_key="YOUR_BEARER_TOKEN")
     # TODO: call endpoints here, awaiting each -- see api-reference.md
     await client.aclose()
 
@@ -90,7 +90,7 @@ async def main() -> None:
 run(main())
 ```
 
-Alternatively, scope it -- `async with AsyncCosmicjsComClient(...) as client:` closes the pool on exit. Only the async spelling is `aclose`, matching httpx2; see [Best Practices](#best-practices).
+Alternatively, scope it -- `async with AsyncCosmicClient(...) as client:` closes the pool on exit. Only the async spelling is `aclose`, matching httpx2; see [Best Practices](#best-practices).
 
 `AsyncClient` is the exported alias. Each client accepts **only** its own transport argument; passing the other's is a `TypeError` at runtime and an error under mypy.
 
@@ -111,9 +111,9 @@ Both API references carry every one of the 21 operations, with a sync and an asy
 
 Pass one keyword argument per security scheme the API declares, as the [Quick Start](#quick-start) samples do.
 
-- **A function instead of a value.** `read_key` and `write_key` also take a function, called on every request. On `AsyncCosmicjsComClient` it is an `async def`. It must return the credential: one that returns `None` raises `AuthSchemeError` before anything is sent, and so does an empty token or key, whether returned or passed directly.
+- **A function instead of a value.** `read_key` and `write_key` also take a function, called on every request. On `AsyncCosmicClient` it is an `async def`. It must return the credential: one that returns `None` raises `AuthSchemeError` before anything is sent, and so does an empty token or key, whether returned or passed directly.
 - **A missing credential.** A client builds with any subset of the credentials. Calling an operation whose credential is unset raises `AuthSchemeError` before anything is sent, naming the keyword to pass.
-- **From the environment.** A keyword left unset is read from the environment when the client is built: `read_key` from `COSMICJS_COM_READ_KEY`; `write_key` from `COSMICJS_COM_WRITE_KEY`. A blank variable counts as unset, and a value passed in code always wins.
+- **From the environment.** A keyword left unset is read from the environment when the client is built: `read_key` from `COSMIC_READ_KEY`; `write_key` from `COSMIC_WRITE_KEY`. A blank variable counts as unset, and a value passed in code always wins.
 
 ## SDK map
 
@@ -126,7 +126,7 @@ Consult the map before scanning or grepping the source: it answers call-level co
 Everything the SDK raises for a call derives from `SdkError`, which names the call as `method` and `url` (the path, never the query); the underlying exception is `__cause__`. No message carries a response body. The raw variant (`.with_raw_response`) returns an error status as a `Failure` instead of raising `ApiError`; the rest of the family raises in both modes.
 
 ```python
-from cosmicjs_com.core import ApiError, SdkConnectionError, SdkError
+from cosmic.core import ApiError, SdkConnectionError, SdkError
 
 try:
     response = client.blocks.list_blocks("my-bucket")
@@ -157,24 +157,24 @@ Your own cancellation is never wrapped, and a value the SDK refuses before sendi
 
 ## Logging
 
-The SDK logs every HTTP exchange through Python's standard `logging` module, under the `cosmicjs_com` logger, and configures nothing itself: with no logging set up, nothing is printed unless `COSMICJS_COM_LOG` is set. Turn it on as for any library:
+The SDK logs every HTTP exchange through Python's standard `logging` module, under the `cosmic` logger, and configures nothing itself: with no logging set up, nothing is printed unless `COSMIC_LOG` is set. Turn it on as for any library:
 
 ```python
 import logging
 
 logging.basicConfig()  # your application's handler; the root stays at WARNING
-logging.getLogger("cosmicjs_com").setLevel(logging.INFO)  # the SDK's lines; DEBUG adds the dumps that logging_options turns on
+logging.getLogger("cosmic").setLevel(logging.INFO)  # the SDK's lines; DEBUG adds the dumps that logging_options turns on
 ```
 
-Or set one environment variable before the process starts, for a run you cannot edit: `COSMICJS_COM_LOG=info` writes the request and response lines, `COSMICJS_COM_LOG=debug` adds the request headers, the request body and the response headers. If your application has configured logging, its handlers and format are used; otherwise the SDK writes to stderr.
+Or set one environment variable before the process starts, for a run you cannot edit: `COSMIC_LOG=info` writes the request and response lines, `COSMIC_LOG=debug` adds the request headers, the request body and the response headers. If your application has configured logging, its handlers and format are used; otherwise the SDK writes to stderr.
 
-Choose the detail with `logging_options`, a `LoggingOptions` from `cosmicjs_com.core`:
+Choose the detail with `logging_options`, a `LoggingOptions` from `cosmic.core`:
 
 ```python
-from cosmicjs_com import CosmicjsComClient
-from cosmicjs_com.core import LoggingOptions
+from cosmic import CosmicClient
+from cosmic.core import LoggingOptions
 
-client = CosmicjsComClient(
+client = CosmicClient(
     logging_options=LoggingOptions(log_request_headers=True, log_response_headers=True, log_request_body=True)
 )
 ```
@@ -201,8 +201,8 @@ A hook is your code run on every attempt of every request. `before_request` gets
 ```python
 from dataclasses import replace
 
-from cosmicjs_com import CosmicjsComClient
-from cosmicjs_com.core import HookContext, HttpRequest, HttpResponse, SdkHook
+from cosmic import CosmicClient
+from cosmic.core import HookContext, HttpRequest, HttpResponse, SdkHook
 
 
 # new_traceparent() and record() stand for your own tracer and metrics sink.
@@ -215,7 +215,7 @@ class Tracing(SdkHook):
         return response
 
 
-client = CosmicjsComClient(hooks=[Tracing()])
+client = CosmicClient(hooks=[Tracing()])
 
 
 # Or plain functions, with nothing to subclass:
@@ -228,7 +228,7 @@ def print_status(response: HttpResponse, context: HookContext) -> HttpResponse:
     return response
 
 
-client = CosmicjsComClient(hooks={"on_request": [add_tenant], "on_response": [print_status]})
+client = CosmicClient(hooks={"on_request": [add_tenant], "on_response": [print_status]})
 ```
 
 A single call adds its own the same way, `request_options={"hooks": {"on_request": [add_tenant]}}` or `{"hooks": [Tracing()]}`: they run after the client's, never instead of them.
@@ -237,18 +237,18 @@ A single call adds its own the same way, `request_options={"hooks": {"on_request
 
 **When they run.** On every attempt, retries included, after authentication: the client's hooks, then the call's.
 
-**On `AsyncCosmicjsComClient`** the same shape is `AsyncSdkHook`, whose methods are `async def` and take an `AsyncHookContext` and an `AsyncHttpResponse`; the dict takes `async def` functions under the same two keys, and a call's hooks go in `AsyncRequestOptions`. A hook of the other client's flavour is a type error, not a run-time check.
+**On `AsyncCosmicClient`** the same shape is `AsyncSdkHook`, whose methods are `async def` and take an `AsyncHookContext` and an `AsyncHttpResponse`; the dict takes `async def` functions under the same two keys, and a call's hooks go in `AsyncRequestOptions`. A hook of the other client's flavour is a type error, not a run-time check.
 
 **Changing the response.** The retry decision and the result read the response the last hook returns; the log line shows what the server sent. A hook that reads the body must return a response that still carries it, and one that returns a different response must close the original or keep it inside.
 
 ## Best Practices
 
 > [!TIP]
-> Use a **single `CosmicjsComClient` instance** for the lifetime of your application and reuse it across
+> Use a **single `CosmicClient` instance** for the lifetime of your application and reuse it across
 > all requests. Each instance owns its own connection pool, so an instance per request forfeits
 > connection reuse and leaks pools that are never closed.
 
-Match the disposal to the client's lifetime: an application-lifetime client is closed once at shutdown with `close()` / `aclose()`; where the lifetime fits a block, `with CosmicjsComClient() as client:` / `async with AsyncCosmicjsComClient() as client:` releases it automatically. Both are idempotent, but a closed client is not reusable: the next call raises. The client closes **whatever transport it holds**, including one you supplied via `custom_http_client` / `custom_async_http_client`; if you intend to reuse your own transport across clients, don't hand its lifetime to a `with` block.
+Match the disposal to the client's lifetime: an application-lifetime client is closed once at shutdown with `close()` / `aclose()`; where the lifetime fits a block, `with CosmicClient() as client:` / `async with AsyncCosmicClient() as client:` releases it automatically. Both are idempotent, but a closed client is not reusable: the next call raises. The client closes **whatever transport it holds**, including one you supplied via `custom_http_client` / `custom_async_http_client`; if you intend to reuse your own transport across clients, don't hand its lifetime to a `with` block.
 
 **Retries are on by default**: a failed idempotent request — a retryable status or no response at all — is sent again up to three times before the call gives up. Pass `retry_options=0` to turn it off, for instance in a test that stubs an error response; the policy and its defaults are under **Retries** in the SDK map.
 

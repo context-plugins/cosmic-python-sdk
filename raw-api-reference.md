@@ -2,11 +2,11 @@
 
 **Raw** endpoints, reached through `with_raw_response`, return `ApiResult[T, E]` and never raise for an API error. For the parsed endpoints, see [API Reference](api-reference.md).
 
-> Source: [CosmicjsComClient](cosmicjs_com/client.py)
+> Source: [CosmicClient](cosmic/client.py)
 
 ## Blocks
 
-> Source: [Blocks](cosmicjs_com/apis/blocks.py)
+> Source: [Blocks](cosmic/apis/blocks.py)
 
 <details>
 <summary><code>def list_blocks(slug: str, *, read_key: str | None = None, pretty: bool | None = False, request_options: RequestOptionsOrDict | None = None) -> ApiResult[BlocksResponse, ListBlocksErrorBody]</code></summary>
@@ -64,7 +64,7 @@ match result:
 | <code>slug</code> | <code>str</code> | The Bucket slug. Found under Bucket > Settings in the dashboard. |
 | <code>read_key</code> | <code>str \| None</code> | The Bucket read key. Required unless the Bucket has no read key configured.<br>**Default**: <code>None</code> |
 | <code>pretty</code> | <code>bool \| None</code> | Set to `true` to indent the JSON response for human reading. Increases response size.<br>**Default**: <code>False</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmicjs_com/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmic/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -74,22 +74,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](cosmicjs_com/core/results.py)&#91;[BlocksResponse](cosmicjs_com/models/blocks_response.py), [ListBlocksErrorBody](cosmicjs_com/errors/list_blocks_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](cosmic/core/results.py)&#91;[BlocksResponse](cosmic/models/blocks_response.py), [ListBlocksErrorBody](cosmic/errors/list_blocks_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[BlocksResponse](cosmicjs_com/models/blocks_response.py)</code> -- The Bucket's content Blocks.
+**On `Success`**: `payload` is <code>[BlocksResponse](cosmic/models/blocks_response.py)</code> -- The Bucket's content Blocks.
 
-**On `Failure`**: `error` is <code>[ListBlocksErrorBody](cosmicjs_com/errors/list_blocks_error.py)</code>
+**On `Failure`**: `error` is <code>[ListBlocksErrorBody](cosmic/errors/list_blocks_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 401 | <code>[BucketsBlocks401ErrorListBlocks](cosmicjs_com/models/buckets_blocks401_error_list_blocks.py)</code> |
-| 402 | <code>[BucketsBlocks402ErrorListBlocks](cosmicjs_com/models/buckets_blocks402_error_list_blocks.py)</code> |
-| 404 | <code>[BucketsBlocks404ErrorListBlocks](cosmicjs_com/models/buckets_blocks404_error_list_blocks.py)</code> |
-| 429 | <code>[BucketsBlocks429ErrorListBlocks](cosmicjs_com/models/buckets_blocks429_error_list_blocks.py)</code> |
-| 500 | <code>[BucketsBlocks500ErrorListBlocks](cosmicjs_com/models/buckets_blocks500_error_list_blocks.py)</code> |
-| anything unmapped | <code>[RawError](cosmicjs_com/core/results.py)</code> |
+| 401, 402, 404, 429, 500 | <code>[Error](cosmic/models/error.py)</code> |
+| anything unmapped | <code>[RawError](cosmic/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -101,10 +97,10 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ## MediaApi
 
-> Source: [MediaApi](cosmicjs_com/apis/media_api.py)
+> Source: [MediaApi](cosmic/apis/media_api.py)
 
 <details>
-<summary><code>def delete_media(slug: str, media_id: str, *, trigger_webhook: bool | None = False, request_options: RequestOptionsOrDict | None = None) -> ApiResult[BucketsMediaResponse, DeleteMediaErrorBody]</code></summary>
+<summary><code>def delete_media(slug: str, media_id: str, *, trigger_webhook: bool | None = False, request_options: RequestOptionsOrDict | None = None) -> ApiResult[MessageResponse, DeleteMediaErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -130,7 +126,7 @@ Delete a media item from the Bucket. The file is removed from storage and the CD
 result = client.media_api.with_raw_response.delete_media("my-bucket", "602fd622853cca45f4c9fd96")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type BucketsMediaResponse
+        ...  # TODO: Handle 'payload' of type MessageResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteMediaErrorBody
 ```
@@ -141,7 +137,7 @@ match result:
 result = await async_client.media_api.with_raw_response.delete_media("my-bucket", "602fd622853cca45f4c9fd96")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type BucketsMediaResponse
+        ...  # TODO: Handle 'payload' of type MessageResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteMediaErrorBody
 ```
@@ -159,7 +155,7 @@ match result:
 | <code>slug</code> | <code>str</code> | The Bucket slug. Found under Bucket > Settings in the dashboard. |
 | <code>media_id</code> | <code>str</code> | The media id. |
 | <code>trigger_webhook</code> | <code>bool \| None</code> | Set to `true` to fire the corresponding webhook for this action.<br>**Default**: <code>False</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmicjs_com/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmic/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -169,22 +165,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](cosmicjs_com/core/results.py)&#91;[BucketsMediaResponse](cosmicjs_com/models/buckets_media_response.py), [DeleteMediaErrorBody](cosmicjs_com/errors/delete_media_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](cosmic/core/results.py)&#91;[MessageResponse](cosmic/models/message_response.py), [DeleteMediaErrorBody](cosmic/errors/delete_media_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[BucketsMediaResponse](cosmicjs_com/models/buckets_media_response.py)</code> -- The media item was deleted.
+**On `Success`**: `payload` is <code>[MessageResponse](cosmic/models/message_response.py)</code> -- The media item was deleted.
 
-**On `Failure`**: `error` is <code>[DeleteMediaErrorBody](cosmicjs_com/errors/delete_media_error.py)</code>
+**On `Failure`**: `error` is <code>[DeleteMediaErrorBody](cosmic/errors/delete_media_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 401 | <code>[BucketsMedia401ErrorModel](cosmicjs_com/models/buckets_media401_error_model.py)</code> |
-| 402 | <code>[BucketsMedia402ErrorModel](cosmicjs_com/models/buckets_media402_error_model.py)</code> |
-| 404 | <code>[BucketsMedia404ErrorModel](cosmicjs_com/models/buckets_media404_error_model.py)</code> |
-| 429 | <code>[BucketsMedia429ErrorModel](cosmicjs_com/models/buckets_media429_error_model.py)</code> |
-| 500 | <code>[BucketsMedia500ErrorModel](cosmicjs_com/models/buckets_media500_error_model.py)</code> |
-| anything unmapped | <code>[RawError](cosmicjs_com/core/results.py)</code> |
+| 401, 402, 404, 429, 500 | <code>[Error](cosmic/models/error.py)</code> |
+| anything unmapped | <code>[RawError](cosmic/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -257,7 +249,7 @@ match result:
 | <code>props</code> | <code>str \| None</code> | Comma-separated list of properties to return, including nested metadata paths. Omit to return everything. Narrowing `props` is the main way to keep responses under the 6 MB response cap and to reduce latency.<br>**Default**: <code>None</code> |
 | <code>use_cache</code> | <code>bool \| None</code> | Set to `false` to bypass the cache and read through to the database. Guarantees you see writes you just made, at the cost of higher latency.<br>**Default**: <code>True</code> |
 | <code>pretty</code> | <code>bool \| None</code> | Set to `true` to indent the JSON response for human reading. Increases response size.<br>**Default**: <code>False</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmicjs_com/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmic/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -267,23 +259,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](cosmicjs_com/core/results.py)&#91;[MediaResponse](cosmicjs_com/models/media_response.py), [GetMediaErrorBody](cosmicjs_com/errors/get_media_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](cosmic/core/results.py)&#91;[MediaResponse](cosmic/models/media_response.py), [GetMediaErrorBody](cosmic/errors/get_media_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[MediaResponse](cosmicjs_com/models/media_response.py)</code> -- The requested media item.
+**On `Success`**: `payload` is <code>[MediaResponse](cosmic/models/media_response.py)</code> -- The requested media item.
 
-**On `Failure`**: `error` is <code>[GetMediaErrorBody](cosmicjs_com/errors/get_media_error.py)</code>
+**On `Failure`**: `error` is <code>[GetMediaErrorBody](cosmic/errors/get_media_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[BucketsMedia400ErrorModel](cosmicjs_com/models/buckets_media400_error_model.py)</code> |
-| 401 | <code>[BucketsMedia401ErrorModel](cosmicjs_com/models/buckets_media401_error_model.py)</code> |
-| 402 | <code>[BucketsMedia402ErrorModel](cosmicjs_com/models/buckets_media402_error_model.py)</code> |
-| 404 | <code>[BucketsMedia404ErrorModel](cosmicjs_com/models/buckets_media404_error_model.py)</code> |
-| 429 | <code>[BucketsMedia429ErrorModel](cosmicjs_com/models/buckets_media429_error_model.py)</code> |
-| 500 | <code>[BucketsMedia500ErrorModel](cosmicjs_com/models/buckets_media500_error_model.py)</code> |
-| anything unmapped | <code>[RawError](cosmicjs_com/core/results.py)</code> |
+| 400, 401, 402, 404, 429, 500 | <code>[Error](cosmic/models/error.py)</code> |
+| anything unmapped | <code>[RawError](cosmic/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -294,7 +281,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def list_media(slug: str, *, read_key: str | None = None, query: str | None = None, props: str | None = None, sort: SortListMediaOrStr | None = None, limit: int | None = 1000, skip: int | None = 0, use_cache: bool | None = True, pretty: bool | None = False, request_options: RequestOptionsOrDict | None = None) -> ApiResult[MediaListResponse, ListMediaErrorBody]</code></summary>
+<summary><code>def list_media(slug: str, *, read_key: str | None = None, query: str | None = None, props: str | None = None, sort: SortOrStr | None = None, limit: int | None = 1000, skip: int | None = 0, use_cache: bool | None = True, pretty: bool | None = False, request_options: RequestOptionsOrDict | None = None) -> ApiResult[MediaListResponse, ListMediaErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -360,12 +347,12 @@ match result:
 | <code>read_key</code> | <code>str \| None</code> | The Bucket read key. Required unless the Bucket has no read key configured.<br>**Default**: <code>None</code> |
 | <code>query</code> | <code>str \| None</code> | A URL-encoded JSON object used to filter results. Follows MongoDB comparison (`$eq`, `$gt`, `$gte`, `$lt`, `$lte`, `$in`, `$all`, `$ne`, `$nin`), evaluation (`$regex` with `$options`), and logical (`$and`, `$or`, `$not`, `$nor`) operators. Query Object Relationship Metafields by the related Object's `id`, not its `slug`.<br>**Default**: <code>None</code> |
 | <code>props</code> | <code>str \| None</code> | Comma-separated list of properties to return, including nested metadata paths. Omit to return everything. Narrowing `props` is the main way to keep responses under the 6 MB response cap and to reduce latency.<br>**Default**: <code>None</code> |
-| <code>sort</code> | <code>[SortListMediaOrStr](cosmicjs_com/models/enums/sort_list_media.py) \| None</code> | Sort order. Prefix with `-` for descending.<br>**Default**: <code>None</code> |
+| <code>sort</code> | <code>[SortOrStr](cosmic/models/enums/sort.py) \| None</code> | Sort order. Prefix with `-` for descending.<br>**Default**: <code>None</code> |
 | <code>limit</code> | <code>int \| None</code> | Maximum number of results to return.<br>**Default**: <code>1000</code> |
 | <code>skip</code> | <code>int \| None</code> | Offset pagination: number of results to skip. Use `after` instead for large collections. Only one of `skip` and `after` may be used.<br>**Default**: <code>0</code> |
 | <code>use_cache</code> | <code>bool \| None</code> | Set to `false` to bypass the cache and read through to the database. Guarantees you see writes you just made, at the cost of higher latency.<br>**Default**: <code>True</code> |
 | <code>pretty</code> | <code>bool \| None</code> | Set to `true` to indent the JSON response for human reading. Increases response size.<br>**Default**: <code>False</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmicjs_com/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmic/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -375,24 +362,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](cosmicjs_com/core/results.py)&#91;[MediaListResponse](cosmicjs_com/models/media_list_response.py), [ListMediaErrorBody](cosmicjs_com/errors/list_media_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](cosmic/core/results.py)&#91;[MediaListResponse](cosmic/models/media_list_response.py), [ListMediaErrorBody](cosmic/errors/list_media_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[MediaListResponse](cosmicjs_com/models/media_list_response.py)</code> -- The matching media.
+**On `Success`**: `payload` is <code>[MediaListResponse](cosmic/models/media_list_response.py)</code> -- The matching media.
 
-**On `Failure`**: `error` is <code>[ListMediaErrorBody](cosmicjs_com/errors/list_media_error.py)</code>
+**On `Failure`**: `error` is <code>[ListMediaErrorBody](cosmic/errors/list_media_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[BucketsMedia400ErrorModel](cosmicjs_com/models/buckets_media400_error_model.py)</code> |
-| 401 | <code>[BucketsMedia401ErrorModel](cosmicjs_com/models/buckets_media401_error_model.py)</code> |
-| 402 | <code>[BucketsMedia402ErrorModel](cosmicjs_com/models/buckets_media402_error_model.py)</code> |
-| 404 | <code>[BucketsMedia404ErrorModel](cosmicjs_com/models/buckets_media404_error_model.py)</code> |
-| 413 | <code>[BucketsMedia413ErrorListMedia](cosmicjs_com/models/buckets_media413_error_list_media.py)</code> |
-| 429 | <code>[BucketsMedia429ErrorModel](cosmicjs_com/models/buckets_media429_error_model.py)</code> |
-| 500 | <code>[BucketsMedia500ErrorModel](cosmicjs_com/models/buckets_media500_error_model.py)</code> |
-| anything unmapped | <code>[RawError](cosmicjs_com/core/results.py)</code> |
+| 400, 401, 402, 404, 413, 429, 500 | <code>[Error](cosmic/models/error.py)</code> |
+| anything unmapped | <code>[RawError](cosmic/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -403,7 +384,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_media(slug: str, media_id: str, body: BucketsMediaRequest | BucketsMediaRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[MediaResponse, UpdateMediaErrorBody]</code></summary>
+<summary><code>def update_media(slug: str, media_id: str, body: MediaUpdate | MediaUpdateDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[MediaResponse, UpdateMediaErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -429,7 +410,7 @@ Update the folder, alt text, or user metadata on a media item. The underlying fi
 result = client.media_api.with_raw_response.update_media(
     "my-bucket",
     "602fd622853cca45f4c9fd96",
-    BucketsMediaRequest(folder="national-parks", alt_text="Picture of Grand Teton National Park"),
+    MediaUpdate(folder="national-parks", alt_text="Picture of Grand Teton National Park"),
 )
 match result:
     case Success(payload=payload):
@@ -444,7 +425,7 @@ match result:
 result = await async_client.media_api.with_raw_response.update_media(
     "my-bucket",
     "602fd622853cca45f4c9fd96",
-    BucketsMediaRequest(folder="national-parks", alt_text="Picture of Grand Teton National Park"),
+    MediaUpdate(folder="national-parks", alt_text="Picture of Grand Teton National Park"),
 )
 match result:
     case Success(payload=payload):
@@ -465,8 +446,8 @@ match result:
 | --- | --- | --- |
 | <code>slug</code> | <code>str</code> | The Bucket slug. Found under Bucket > Settings in the dashboard. |
 | <code>media_id</code> | <code>str</code> | The media id. |
-| <code>body</code> | <code>[BucketsMediaRequest](cosmicjs_com/models/buckets_media_request.py) \| [BucketsMediaRequestDict](cosmicjs_com/models/buckets_media_request.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmicjs_com/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[MediaUpdate](cosmic/models/media_update.py) \| [MediaUpdateDict](cosmic/models/media_update.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmic/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -476,23 +457,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](cosmicjs_com/core/results.py)&#91;[MediaResponse](cosmicjs_com/models/media_response.py), [UpdateMediaErrorBody](cosmicjs_com/errors/update_media_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](cosmic/core/results.py)&#91;[MediaResponse](cosmic/models/media_response.py), [UpdateMediaErrorBody](cosmic/errors/update_media_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[MediaResponse](cosmicjs_com/models/media_response.py)</code> -- The updated media item.
+**On `Success`**: `payload` is <code>[MediaResponse](cosmic/models/media_response.py)</code> -- The updated media item.
 
-**On `Failure`**: `error` is <code>[UpdateMediaErrorBody](cosmicjs_com/errors/update_media_error.py)</code>
+**On `Failure`**: `error` is <code>[UpdateMediaErrorBody](cosmic/errors/update_media_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[BucketsMedia400ErrorModel](cosmicjs_com/models/buckets_media400_error_model.py)</code> |
-| 401 | <code>[BucketsMedia401ErrorModel](cosmicjs_com/models/buckets_media401_error_model.py)</code> |
-| 402 | <code>[BucketsMedia402ErrorModel](cosmicjs_com/models/buckets_media402_error_model.py)</code> |
-| 404 | <code>[BucketsMedia404ErrorModel](cosmicjs_com/models/buckets_media404_error_model.py)</code> |
-| 429 | <code>[BucketsMedia429ErrorModel](cosmicjs_com/models/buckets_media429_error_model.py)</code> |
-| 500 | <code>[BucketsMedia500ErrorModel](cosmicjs_com/models/buckets_media500_error_model.py)</code> |
-| anything unmapped | <code>[RawError](cosmicjs_com/core/results.py)</code> |
+| 400, 401, 402, 404, 429, 500 | <code>[Error](cosmic/models/error.py)</code> |
+| anything unmapped | <code>[RawError](cosmic/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -504,10 +480,10 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ## ObjectRevisions
 
-> Source: [ObjectRevisions](cosmicjs_com/apis/object_revisions.py)
+> Source: [ObjectRevisions](cosmic/apis/object_revisions.py)
 
 <details>
-<summary><code>def create_object_revision(slug: str, object_id: str, body: BucketsObjectsRevisionsRequest | BucketsObjectsRevisionsRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[RevisionResponse, CreateObjectRevisionErrorBody]</code></summary>
+<summary><code>def create_object_revision(slug: str, object_id: str, body: RevisionCreate | RevisionCreateDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[RevisionResponse, CreateObjectRevisionErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -533,7 +509,7 @@ Create a new revision of an Object without publishing it. The revision is create
 result = client.object_revisions.with_raw_response.create_object_revision(
     "my-bucket",
     "5ff75368c2dfa81a91695cec",
-    BucketsObjectsRevisionsRequest(
+    RevisionCreate(
         title="Updated Blog Post Title",
         status=Status.DRAFT,
         metadata={"content": "This is the updated content for the blog post...", "featured_post": True},
@@ -552,7 +528,7 @@ match result:
 result = await async_client.object_revisions.with_raw_response.create_object_revision(
     "my-bucket",
     "5ff75368c2dfa81a91695cec",
-    BucketsObjectsRevisionsRequest(
+    RevisionCreate(
         title="Updated Blog Post Title",
         status=Status.DRAFT,
         metadata={"content": "This is the updated content for the blog post...", "featured_post": True},
@@ -577,8 +553,8 @@ match result:
 | --- | --- | --- |
 | <code>slug</code> | <code>str</code> | The Bucket slug. Found under Bucket > Settings in the dashboard. |
 | <code>object_id</code> | <code>str</code> | The Object id. |
-| <code>body</code> | <code>[BucketsObjectsRevisionsRequest](cosmicjs_com/models/buckets_objects_revisions_request.py) \| [BucketsObjectsRevisionsRequestDict](cosmicjs_com/models/buckets_objects_revisions_request.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmicjs_com/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[RevisionCreate](cosmic/models/revision_create.py) \| [RevisionCreateDict](cosmic/models/revision_create.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmic/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -588,23 +564,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](cosmicjs_com/core/results.py)&#91;[RevisionResponse](cosmicjs_com/models/revision_response.py), [CreateObjectRevisionErrorBody](cosmicjs_com/errors/create_object_revision_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](cosmic/core/results.py)&#91;[RevisionResponse](cosmic/models/revision_response.py), [CreateObjectRevisionErrorBody](cosmic/errors/create_object_revision_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[RevisionResponse](cosmicjs_com/models/revision_response.py)</code> -- The created revision.
+**On `Success`**: `payload` is <code>[RevisionResponse](cosmic/models/revision_response.py)</code> -- The created revision.
 
-**On `Failure`**: `error` is <code>[CreateObjectRevisionErrorBody](cosmicjs_com/errors/create_object_revision_error.py)</code>
+**On `Failure`**: `error` is <code>[CreateObjectRevisionErrorBody](cosmic/errors/create_object_revision_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[BucketsObjectsRevisions400ErrorModel](cosmicjs_com/models/buckets_objects_revisions400_error_model.py)</code> |
-| 401 | <code>[BucketsObjectsRevisions401ErrorModel](cosmicjs_com/models/buckets_objects_revisions401_error_model.py)</code> |
-| 402 | <code>[BucketsObjectsRevisions402ErrorModel](cosmicjs_com/models/buckets_objects_revisions402_error_model.py)</code> |
-| 404 | <code>[BucketsObjectsRevisions404ErrorModel](cosmicjs_com/models/buckets_objects_revisions404_error_model.py)</code> |
-| 429 | <code>[BucketsObjectsRevisions429ErrorModel](cosmicjs_com/models/buckets_objects_revisions429_error_model.py)</code> |
-| 500 | <code>[BucketsObjectsRevisions500ErrorModel](cosmicjs_com/models/buckets_objects_revisions500_error_model.py)</code> |
-| anything unmapped | <code>[RawError](cosmicjs_com/core/results.py)</code> |
+| 400, 401, 402, 404, 429, 500 | <code>[Error](cosmic/models/error.py)</code> |
+| anything unmapped | <code>[RawError](cosmic/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -685,7 +656,7 @@ match result:
 | <code>props</code> | <code>str \| None</code> | Comma-separated list of properties to return, including nested metadata paths. Omit to return everything. Narrowing `props` is the main way to keep responses under the 6 MB response cap and to reduce latency.<br>**Default**: <code>None</code> |
 | <code>use_cache</code> | <code>bool \| None</code> | Set to `false` to bypass the cache and read through to the database. Guarantees you see writes you just made, at the cost of higher latency.<br>**Default**: <code>True</code> |
 | <code>pretty</code> | <code>bool \| None</code> | Set to `true` to indent the JSON response for human reading. Increases response size.<br>**Default**: <code>False</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmicjs_com/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmic/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -695,23 +666,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](cosmicjs_com/core/results.py)&#91;[RevisionResponse](cosmicjs_com/models/revision_response.py), [GetObjectRevisionErrorBody](cosmicjs_com/errors/get_object_revision_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](cosmic/core/results.py)&#91;[RevisionResponse](cosmic/models/revision_response.py), [GetObjectRevisionErrorBody](cosmic/errors/get_object_revision_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[RevisionResponse](cosmicjs_com/models/revision_response.py)</code> -- The requested revision.
+**On `Success`**: `payload` is <code>[RevisionResponse](cosmic/models/revision_response.py)</code> -- The requested revision.
 
-**On `Failure`**: `error` is <code>[GetObjectRevisionErrorBody](cosmicjs_com/errors/get_object_revision_error.py)</code>
+**On `Failure`**: `error` is <code>[GetObjectRevisionErrorBody](cosmic/errors/get_object_revision_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[BucketsObjectsRevisionsRevisionId400ErrorGetObjectRevision](cosmicjs_com/models/buckets_objects_revisions_revision_id400_error_get_object_revision.py)</code> |
-| 401 | <code>[BucketsObjectsRevisionsRevisionId401ErrorGetObjectRevision](cosmicjs_com/models/buckets_objects_revisions_revision_id401_error_get_object_revision.py)</code> |
-| 402 | <code>[BucketsObjectsRevisionsRevisionId402ErrorGetObjectRevision](cosmicjs_com/models/buckets_objects_revisions_revision_id402_error_get_object_revision.py)</code> |
-| 404 | <code>[BucketsObjectsRevisionsRevisionId404ErrorGetObjectRevision](cosmicjs_com/models/buckets_objects_revisions_revision_id404_error_get_object_revision.py)</code> |
-| 429 | <code>[BucketsObjectsRevisionsRevisionId429ErrorGetObjectRevision](cosmicjs_com/models/buckets_objects_revisions_revision_id429_error_get_object_revision.py)</code> |
-| 500 | <code>[BucketsObjectsRevisionsRevisionId500ErrorGetObjectRevision](cosmicjs_com/models/buckets_objects_revisions_revision_id500_error_get_object_revision.py)</code> |
-| anything unmapped | <code>[RawError](cosmicjs_com/core/results.py)</code> |
+| 400, 401, 402, 404, 429, 500 | <code>[Error](cosmic/models/error.py)</code> |
+| anything unmapped | <code>[RawError](cosmic/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -722,7 +688,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def list_object_revisions(slug: str, object_id: str, *, read_key: str | None = None, preview_token: str | None = None, props: str | None = None, sort: Sort1ListObjectRevisionsOrStr | None = None, limit: int | None = 1000, skip: int | None = 0, use_cache: bool | None = True, pretty: bool | None = False, request_options: RequestOptionsOrDict | None = None) -> ApiResult[RevisionListResponse, ListObjectRevisionsErrorBody]</code></summary>
+<summary><code>def list_object_revisions(slug: str, object_id: str, *, read_key: str | None = None, preview_token: str | None = None, props: str | None = None, sort: SortCosmicRestApiV3ObjectRevisionsApiOrStr | None = SortCosmicRestApiV3ObjectRevisionsApi.CREATED_AT2, limit: int | None = 1000, skip: int | None = 0, use_cache: bool | None = True, pretty: bool | None = False, request_options: RequestOptionsOrDict | None = None) -> ApiResult[RevisionListResponse, ListObjectRevisionsErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -783,12 +749,12 @@ match result:
 | <code>read_key</code> | <code>str \| None</code> | The Bucket read key. Required unless the Bucket has no read key configured.<br>**Default**: <code>None</code> |
 | <code>preview_token</code> | <code>str \| None</code> | A short-lived JWT issued by the Cosmic dashboard (object editor > Preview). When present and valid, the request is treated as `status=any` so the latest draft is returned. Bound to one Bucket for one hour. Still requires `read_key`. Invalid or expired tokens return 401.<br>**Default**: <code>None</code> |
 | <code>props</code> | <code>str \| None</code> | Comma-separated list of properties to return, including nested metadata paths. Omit to return everything. Narrowing `props` is the main way to keep responses under the 6 MB response cap and to reduce latency.<br>**Default**: <code>None</code> |
-| <code>sort</code> | <code>[Sort1ListObjectRevisionsOrStr](cosmicjs_com/models/enums/sort1_list_object_revisions.py) \| None</code> | Sort order. Prefix with `-` for descending.<br>**Default**: <code>None</code> |
+| <code>sort</code> | <code>[SortCosmicRestApiV3ObjectRevisionsApiOrStr](cosmic/models/enums/sort_cosmic_rest_api_v3_object_revisions_api.py) \| None</code> | Sort order. Prefix with `-` for descending.<br>**Default**: <code>SortCosmicRestApiV3ObjectRevisionsApi.CREATED_AT2</code> |
 | <code>limit</code> | <code>int \| None</code> | Maximum number of results to return.<br>**Default**: <code>1000</code> |
 | <code>skip</code> | <code>int \| None</code> | Offset pagination: number of results to skip. Use `after` instead for large collections. Only one of `skip` and `after` may be used.<br>**Default**: <code>0</code> |
 | <code>use_cache</code> | <code>bool \| None</code> | Set to `false` to bypass the cache and read through to the database. Guarantees you see writes you just made, at the cost of higher latency.<br>**Default**: <code>True</code> |
 | <code>pretty</code> | <code>bool \| None</code> | Set to `true` to indent the JSON response for human reading. Increases response size.<br>**Default**: <code>False</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmicjs_com/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmic/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -798,23 +764,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](cosmicjs_com/core/results.py)&#91;[RevisionListResponse](cosmicjs_com/models/revision_list_response.py), [ListObjectRevisionsErrorBody](cosmicjs_com/errors/list_object_revisions_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](cosmic/core/results.py)&#91;[RevisionListResponse](cosmic/models/revision_list_response.py), [ListObjectRevisionsErrorBody](cosmic/errors/list_object_revisions_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[RevisionListResponse](cosmicjs_com/models/revision_list_response.py)</code> -- The Object's revisions.
+**On `Success`**: `payload` is <code>[RevisionListResponse](cosmic/models/revision_list_response.py)</code> -- The Object's revisions.
 
-**On `Failure`**: `error` is <code>[ListObjectRevisionsErrorBody](cosmicjs_com/errors/list_object_revisions_error.py)</code>
+**On `Failure`**: `error` is <code>[ListObjectRevisionsErrorBody](cosmic/errors/list_object_revisions_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[BucketsObjectsRevisions400ErrorModel](cosmicjs_com/models/buckets_objects_revisions400_error_model.py)</code> |
-| 401 | <code>[BucketsObjectsRevisions401ErrorModel](cosmicjs_com/models/buckets_objects_revisions401_error_model.py)</code> |
-| 402 | <code>[BucketsObjectsRevisions402ErrorModel](cosmicjs_com/models/buckets_objects_revisions402_error_model.py)</code> |
-| 404 | <code>[BucketsObjectsRevisions404ErrorModel](cosmicjs_com/models/buckets_objects_revisions404_error_model.py)</code> |
-| 429 | <code>[BucketsObjectsRevisions429ErrorModel](cosmicjs_com/models/buckets_objects_revisions429_error_model.py)</code> |
-| 500 | <code>[BucketsObjectsRevisions500ErrorModel](cosmicjs_com/models/buckets_objects_revisions500_error_model.py)</code> |
-| anything unmapped | <code>[RawError](cosmicjs_com/core/results.py)</code> |
+| 400, 401, 402, 404, 429, 500 | <code>[Error](cosmic/models/error.py)</code> |
+| anything unmapped | <code>[RawError](cosmic/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -826,7 +787,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ## ObjectTypes
 
-> Source: [ObjectTypes](cosmicjs_com/apis/object_types.py)
+> Source: [ObjectTypes](cosmic/apis/object_types.py)
 
 <details>
 <summary><code>def create_object_type(slug: str, body: ObjectTypeCreate | ObjectTypeCreateDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ObjectTypeResponse, CreateObjectTypeErrorBody]</code></summary>
@@ -884,8 +845,8 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>slug</code> | <code>str</code> | The Bucket slug. Found under Bucket > Settings in the dashboard. |
-| <code>body</code> | <code>[ObjectTypeCreate](cosmicjs_com/models/object_type_create.py) \| [ObjectTypeCreateDict](cosmicjs_com/models/object_type_create.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmicjs_com/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[ObjectTypeCreate](cosmic/models/object_type_create.py) \| [ObjectTypeCreateDict](cosmic/models/object_type_create.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmic/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -895,23 +856,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](cosmicjs_com/core/results.py)&#91;[ObjectTypeResponse](cosmicjs_com/models/object_type_response.py), [CreateObjectTypeErrorBody](cosmicjs_com/errors/create_object_type_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](cosmic/core/results.py)&#91;[ObjectTypeResponse](cosmic/models/object_type_response.py), [CreateObjectTypeErrorBody](cosmic/errors/create_object_type_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ObjectTypeResponse](cosmicjs_com/models/object_type_response.py)</code> -- The created Object type.
+**On `Success`**: `payload` is <code>[ObjectTypeResponse](cosmic/models/object_type_response.py)</code> -- The created Object type.
 
-**On `Failure`**: `error` is <code>[CreateObjectTypeErrorBody](cosmicjs_com/errors/create_object_type_error.py)</code>
+**On `Failure`**: `error` is <code>[CreateObjectTypeErrorBody](cosmic/errors/create_object_type_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[BucketsObjectTypes400ErrorModel](cosmicjs_com/models/buckets_object_types400_error_model.py)</code> |
-| 401 | <code>[BucketsObjectTypes401ErrorModel](cosmicjs_com/models/buckets_object_types401_error_model.py)</code> |
-| 402 | <code>[BucketsObjectTypes402ErrorModel](cosmicjs_com/models/buckets_object_types402_error_model.py)</code> |
-| 404 | <code>[BucketsObjectTypes404ErrorModel](cosmicjs_com/models/buckets_object_types404_error_model.py)</code> |
-| 429 | <code>[BucketsObjectTypes429ErrorModel](cosmicjs_com/models/buckets_object_types429_error_model.py)</code> |
-| 500 | <code>[BucketsObjectTypes500ErrorModel](cosmicjs_com/models/buckets_object_types500_error_model.py)</code> |
-| anything unmapped | <code>[RawError](cosmicjs_com/core/results.py)</code> |
+| 400, 401, 402, 404, 429, 500 | <code>[Error](cosmic/models/error.py)</code> |
+| anything unmapped | <code>[RawError](cosmic/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -922,7 +878,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def delete_object_type(slug: str, type_slug: str, *, trigger_webhook: bool | None = False, request_options: RequestOptionsOrDict | None = None) -> ApiResult[BucketsObjectTypesResponse, DeleteObjectTypeErrorBody]</code></summary>
+<summary><code>def delete_object_type(slug: str, type_slug: str, *, trigger_webhook: bool | None = False, request_options: RequestOptionsOrDict | None = None) -> ApiResult[MessageResponse, DeleteObjectTypeErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -948,7 +904,7 @@ Delete an Object type and every Object in it. This is destructive and not revers
 result = client.object_types.with_raw_response.delete_object_type("my-bucket", "blog-posts")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type BucketsObjectTypesResponse
+        ...  # TODO: Handle 'payload' of type MessageResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteObjectTypeErrorBody
 ```
@@ -959,7 +915,7 @@ match result:
 result = await async_client.object_types.with_raw_response.delete_object_type("my-bucket", "blog-posts")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type BucketsObjectTypesResponse
+        ...  # TODO: Handle 'payload' of type MessageResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteObjectTypeErrorBody
 ```
@@ -977,7 +933,7 @@ match result:
 | <code>slug</code> | <code>str</code> | The Bucket slug. Found under Bucket > Settings in the dashboard. |
 | <code>type_slug</code> | <code>str</code> | The Object type slug, unique within the Bucket. |
 | <code>trigger_webhook</code> | <code>bool \| None</code> | Set to `true` to fire the corresponding webhook for this action.<br>**Default**: <code>False</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmicjs_com/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmic/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -987,22 +943,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](cosmicjs_com/core/results.py)&#91;[BucketsObjectTypesResponse](cosmicjs_com/models/buckets_object_types_response.py), [DeleteObjectTypeErrorBody](cosmicjs_com/errors/delete_object_type_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](cosmic/core/results.py)&#91;[MessageResponse](cosmic/models/message_response.py), [DeleteObjectTypeErrorBody](cosmic/errors/delete_object_type_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[BucketsObjectTypesResponse](cosmicjs_com/models/buckets_object_types_response.py)</code> -- The Object type was deleted.
+**On `Success`**: `payload` is <code>[MessageResponse](cosmic/models/message_response.py)</code> -- The Object type was deleted.
 
-**On `Failure`**: `error` is <code>[DeleteObjectTypeErrorBody](cosmicjs_com/errors/delete_object_type_error.py)</code>
+**On `Failure`**: `error` is <code>[DeleteObjectTypeErrorBody](cosmic/errors/delete_object_type_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 401 | <code>[BucketsObjectTypes401ErrorModel](cosmicjs_com/models/buckets_object_types401_error_model.py)</code> |
-| 402 | <code>[BucketsObjectTypes402ErrorModel](cosmicjs_com/models/buckets_object_types402_error_model.py)</code> |
-| 404 | <code>[BucketsObjectTypes404ErrorModel](cosmicjs_com/models/buckets_object_types404_error_model.py)</code> |
-| 429 | <code>[BucketsObjectTypes429ErrorModel](cosmicjs_com/models/buckets_object_types429_error_model.py)</code> |
-| 500 | <code>[BucketsObjectTypes500ErrorModel](cosmicjs_com/models/buckets_object_types500_error_model.py)</code> |
-| anything unmapped | <code>[RawError](cosmicjs_com/core/results.py)</code> |
+| 401, 402, 404, 429, 500 | <code>[Error](cosmic/models/error.py)</code> |
+| anything unmapped | <code>[RawError](cosmic/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1069,7 +1021,7 @@ match result:
 | <code>type_slug</code> | <code>str</code> | The Object type slug, unique within the Bucket. |
 | <code>read_key</code> | <code>str \| None</code> | The Bucket read key. Required unless the Bucket has no read key configured.<br>**Default**: <code>None</code> |
 | <code>pretty</code> | <code>bool \| None</code> | Set to `true` to indent the JSON response for human reading. Increases response size.<br>**Default**: <code>False</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmicjs_com/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmic/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1079,22 +1031,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](cosmicjs_com/core/results.py)&#91;[ObjectTypeResponse](cosmicjs_com/models/object_type_response.py), [GetObjectTypeErrorBody](cosmicjs_com/errors/get_object_type_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](cosmic/core/results.py)&#91;[ObjectTypeResponse](cosmic/models/object_type_response.py), [GetObjectTypeErrorBody](cosmic/errors/get_object_type_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ObjectTypeResponse](cosmicjs_com/models/object_type_response.py)</code> -- The requested Object type.
+**On `Success`**: `payload` is <code>[ObjectTypeResponse](cosmic/models/object_type_response.py)</code> -- The requested Object type.
 
-**On `Failure`**: `error` is <code>[GetObjectTypeErrorBody](cosmicjs_com/errors/get_object_type_error.py)</code>
+**On `Failure`**: `error` is <code>[GetObjectTypeErrorBody](cosmic/errors/get_object_type_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 401 | <code>[BucketsObjectTypes401ErrorModel](cosmicjs_com/models/buckets_object_types401_error_model.py)</code> |
-| 402 | <code>[BucketsObjectTypes402ErrorModel](cosmicjs_com/models/buckets_object_types402_error_model.py)</code> |
-| 404 | <code>[BucketsObjectTypes404ErrorModel](cosmicjs_com/models/buckets_object_types404_error_model.py)</code> |
-| 429 | <code>[BucketsObjectTypes429ErrorModel](cosmicjs_com/models/buckets_object_types429_error_model.py)</code> |
-| 500 | <code>[BucketsObjectTypes500ErrorModel](cosmicjs_com/models/buckets_object_types500_error_model.py)</code> |
-| anything unmapped | <code>[RawError](cosmicjs_com/core/results.py)</code> |
+| 401, 402, 404, 429, 500 | <code>[Error](cosmic/models/error.py)</code> |
+| anything unmapped | <code>[RawError](cosmic/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1160,7 +1108,7 @@ match result:
 | <code>slug</code> | <code>str</code> | The Bucket slug. Found under Bucket > Settings in the dashboard. |
 | <code>read_key</code> | <code>str \| None</code> | The Bucket read key. Required unless the Bucket has no read key configured.<br>**Default**: <code>None</code> |
 | <code>pretty</code> | <code>bool \| None</code> | Set to `true` to indent the JSON response for human reading. Increases response size.<br>**Default**: <code>False</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmicjs_com/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmic/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1170,22 +1118,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](cosmicjs_com/core/results.py)&#91;[ObjectTypeListResponse](cosmicjs_com/models/object_type_list_response.py), [ListObjectTypesErrorBody](cosmicjs_com/errors/list_object_types_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](cosmic/core/results.py)&#91;[ObjectTypeListResponse](cosmic/models/object_type_list_response.py), [ListObjectTypesErrorBody](cosmic/errors/list_object_types_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ObjectTypeListResponse](cosmicjs_com/models/object_type_list_response.py)</code> -- The Object types in the Bucket.
+**On `Success`**: `payload` is <code>[ObjectTypeListResponse](cosmic/models/object_type_list_response.py)</code> -- The Object types in the Bucket.
 
-**On `Failure`**: `error` is <code>[ListObjectTypesErrorBody](cosmicjs_com/errors/list_object_types_error.py)</code>
+**On `Failure`**: `error` is <code>[ListObjectTypesErrorBody](cosmic/errors/list_object_types_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 401 | <code>[BucketsObjectTypes401ErrorModel](cosmicjs_com/models/buckets_object_types401_error_model.py)</code> |
-| 402 | <code>[BucketsObjectTypes402ErrorModel](cosmicjs_com/models/buckets_object_types402_error_model.py)</code> |
-| 404 | <code>[BucketsObjectTypes404ErrorModel](cosmicjs_com/models/buckets_object_types404_error_model.py)</code> |
-| 429 | <code>[BucketsObjectTypes429ErrorModel](cosmicjs_com/models/buckets_object_types429_error_model.py)</code> |
-| 500 | <code>[BucketsObjectTypes500ErrorModel](cosmicjs_com/models/buckets_object_types500_error_model.py)</code> |
-| anything unmapped | <code>[RawError](cosmicjs_com/core/results.py)</code> |
+| 401, 402, 404, 429, 500 | <code>[Error](cosmic/models/error.py)</code> |
+| anything unmapped | <code>[RawError](cosmic/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1196,7 +1140,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_object_type(slug: str, type_slug: str, body: BucketsObjectTypesRequestUpdateObjectType | BucketsObjectTypesRequestUpdateObjectTypeDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ObjectTypeResponse, UpdateObjectTypeErrorBody]</code></summary>
+<summary><code>def update_object_type(slug: str, type_slug: str, body: ObjectTypeUpdate | ObjectTypeUpdateDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ObjectTypeResponse, UpdateObjectTypeErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1220,9 +1164,7 @@ Update an Object type in place. Only the properties you send are changed. Sendin
 
 ```python
 result = client.object_types.with_raw_response.update_object_type(
-    "my-bucket",
-    "blog-posts",
-    BucketsObjectTypesRequestUpdateObjectType(title="Motorcycles", singular="Motorcycle", slug="motorcycles"),
+    "my-bucket", "blog-posts", ObjectTypeUpdate(title="Motorcycles", singular="Motorcycle", slug="motorcycles")
 )
 match result:
     case Success(payload=payload):
@@ -1235,9 +1177,7 @@ match result:
 
 ```python
 result = await async_client.object_types.with_raw_response.update_object_type(
-    "my-bucket",
-    "blog-posts",
-    BucketsObjectTypesRequestUpdateObjectType(title="Motorcycles", singular="Motorcycle", slug="motorcycles"),
+    "my-bucket", "blog-posts", ObjectTypeUpdate(title="Motorcycles", singular="Motorcycle", slug="motorcycles")
 )
 match result:
     case Success(payload=payload):
@@ -1258,8 +1198,8 @@ match result:
 | --- | --- | --- |
 | <code>slug</code> | <code>str</code> | The Bucket slug. Found under Bucket > Settings in the dashboard. |
 | <code>type_slug</code> | <code>str</code> | The Object type slug, unique within the Bucket. |
-| <code>body</code> | <code>[BucketsObjectTypesRequestUpdateObjectType](cosmicjs_com/models/buckets_object_types_request_update_object_type.py) \| [BucketsObjectTypesRequestUpdateObjectTypeDict](cosmicjs_com/models/buckets_object_types_request_update_object_type.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmicjs_com/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[ObjectTypeUpdate](cosmic/models/object_type_update.py) \| [ObjectTypeUpdateDict](cosmic/models/object_type_update.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmic/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1269,23 +1209,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](cosmicjs_com/core/results.py)&#91;[ObjectTypeResponse](cosmicjs_com/models/object_type_response.py), [UpdateObjectTypeErrorBody](cosmicjs_com/errors/update_object_type_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](cosmic/core/results.py)&#91;[ObjectTypeResponse](cosmic/models/object_type_response.py), [UpdateObjectTypeErrorBody](cosmic/errors/update_object_type_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ObjectTypeResponse](cosmicjs_com/models/object_type_response.py)</code> -- The updated Object type.
+**On `Success`**: `payload` is <code>[ObjectTypeResponse](cosmic/models/object_type_response.py)</code> -- The updated Object type.
 
-**On `Failure`**: `error` is <code>[UpdateObjectTypeErrorBody](cosmicjs_com/errors/update_object_type_error.py)</code>
+**On `Failure`**: `error` is <code>[UpdateObjectTypeErrorBody](cosmic/errors/update_object_type_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[BucketsObjectTypes400ErrorModel](cosmicjs_com/models/buckets_object_types400_error_model.py)</code> |
-| 401 | <code>[BucketsObjectTypes401ErrorModel](cosmicjs_com/models/buckets_object_types401_error_model.py)</code> |
-| 402 | <code>[BucketsObjectTypes402ErrorModel](cosmicjs_com/models/buckets_object_types402_error_model.py)</code> |
-| 404 | <code>[BucketsObjectTypes404ErrorModel](cosmicjs_com/models/buckets_object_types404_error_model.py)</code> |
-| 429 | <code>[BucketsObjectTypes429ErrorModel](cosmicjs_com/models/buckets_object_types429_error_model.py)</code> |
-| 500 | <code>[BucketsObjectTypes500ErrorModel](cosmicjs_com/models/buckets_object_types500_error_model.py)</code> |
-| anything unmapped | <code>[RawError](cosmicjs_com/core/results.py)</code> |
+| 400, 401, 402, 404, 429, 500 | <code>[Error](cosmic/models/error.py)</code> |
+| anything unmapped | <code>[RawError](cosmic/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1297,10 +1232,10 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ## Objects
 
-> Source: [Objects](cosmicjs_com/apis/objects.py)
+> Source: [Objects](cosmic/apis/objects.py)
 
 <details>
-<summary><code>def batch_objects(slug: str, body: BatchRequest | BatchRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[BucketsObjectsBatchResponse, BatchObjectsErrorBody]</code></summary>
+<summary><code>def batch_objects(slug: str, body: BatchRequest | BatchRequestDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[BatchResponse, BatchObjectsErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1339,7 +1274,7 @@ result = client.objects.with_raw_response.batch_objects(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type BucketsObjectsBatchResponse
+        ...  # TODO: Handle 'payload' of type BatchResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type BatchObjectsErrorBody
 ```
@@ -1363,7 +1298,7 @@ result = await async_client.objects.with_raw_response.batch_objects(
 )
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type BucketsObjectsBatchResponse
+        ...  # TODO: Handle 'payload' of type BatchResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type BatchObjectsErrorBody
 ```
@@ -1379,8 +1314,8 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>slug</code> | <code>str</code> | The Bucket slug. Found under Bucket > Settings in the dashboard. |
-| <code>body</code> | <code>[BatchRequest](cosmicjs_com/models/batch_request.py) \| [BatchRequestDict](cosmicjs_com/models/batch_request.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmicjs_com/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[BatchRequest](cosmic/models/batch_request.py) \| [BatchRequestDict](cosmic/models/batch_request.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmic/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1390,23 +1325,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](cosmicjs_com/core/results.py)&#91;[BucketsObjectsBatchResponse](cosmicjs_com/models/buckets_objects_batch_response.py), [BatchObjectsErrorBody](cosmicjs_com/errors/batch_objects_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](cosmic/core/results.py)&#91;[BatchResponse](cosmic/models/batch_response.py), [BatchObjectsErrorBody](cosmic/errors/batch_objects_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[BucketsObjectsBatchResponse](cosmicjs_com/models/buckets_objects_batch_response.py)</code> -- The per-operation results, in request order.
+**On `Success`**: `payload` is <code>[BatchResponse](cosmic/models/batch_response.py)</code> -- The per-operation results, in request order.
 
-**On `Failure`**: `error` is <code>[BatchObjectsErrorBody](cosmicjs_com/errors/batch_objects_error.py)</code>
+**On `Failure`**: `error` is <code>[BatchObjectsErrorBody](cosmic/errors/batch_objects_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[BucketsObjectsBatch400ErrorBatchObjects](cosmicjs_com/models/buckets_objects_batch400_error_batch_objects.py)</code> |
-| 401 | <code>[BucketsObjectsBatch401ErrorBatchObjects](cosmicjs_com/models/buckets_objects_batch401_error_batch_objects.py)</code> |
-| 402 | <code>[BucketsObjectsBatch402ErrorBatchObjects](cosmicjs_com/models/buckets_objects_batch402_error_batch_objects.py)</code> |
-| 404 | <code>[BucketsObjectsBatch404ErrorBatchObjects](cosmicjs_com/models/buckets_objects_batch404_error_batch_objects.py)</code> |
-| 429 | <code>[BucketsObjectsBatch429ErrorBatchObjects](cosmicjs_com/models/buckets_objects_batch429_error_batch_objects.py)</code> |
-| 500 | <code>[BucketsObjectsBatch500ErrorBatchObjects](cosmicjs_com/models/buckets_objects_batch500_error_batch_objects.py)</code> |
-| anything unmapped | <code>[RawError](cosmicjs_com/core/results.py)</code> |
+| 400, 401, 402, 404, 429, 500 | <code>[Error](cosmic/models/error.py)</code> |
+| anything unmapped | <code>[RawError](cosmic/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1492,8 +1422,8 @@ match result:
 | Name | Type | Description |
 | --- | --- | --- |
 | <code>slug</code> | <code>str</code> | The Bucket slug. Found under Bucket > Settings in the dashboard. |
-| <code>body</code> | <code>[ObjectCreate](cosmicjs_com/models/object_create.py) \| [ObjectCreateDict](cosmicjs_com/models/object_create.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmicjs_com/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[ObjectCreate](cosmic/models/object_create.py) \| [ObjectCreateDict](cosmic/models/object_create.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmic/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1503,23 +1433,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](cosmicjs_com/core/results.py)&#91;[ObjectResponse](cosmicjs_com/models/object_response.py), [CreateObjectErrorBody](cosmicjs_com/errors/create_object_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](cosmic/core/results.py)&#91;[ObjectResponse](cosmic/models/object_response.py), [CreateObjectErrorBody](cosmic/errors/create_object_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ObjectResponse](cosmicjs_com/models/object_response.py)</code> -- The created Object.
+**On `Success`**: `payload` is <code>[ObjectResponse](cosmic/models/object_response.py)</code> -- The created Object.
 
-**On `Failure`**: `error` is <code>[CreateObjectErrorBody](cosmicjs_com/errors/create_object_error.py)</code>
+**On `Failure`**: `error` is <code>[CreateObjectErrorBody](cosmic/errors/create_object_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[BucketsObjects400ErrorModel](cosmicjs_com/models/buckets_objects400_error_model.py)</code> |
-| 401 | <code>[BucketsObjects401ErrorModel](cosmicjs_com/models/buckets_objects401_error_model.py)</code> |
-| 402 | <code>[BucketsObjects402ErrorModel](cosmicjs_com/models/buckets_objects402_error_model.py)</code> |
-| 404 | <code>[BucketsObjects404ErrorModel](cosmicjs_com/models/buckets_objects404_error_model.py)</code> |
-| 429 | <code>[BucketsObjects429ErrorModel](cosmicjs_com/models/buckets_objects429_error_model.py)</code> |
-| 500 | <code>[BucketsObjects500ErrorModel](cosmicjs_com/models/buckets_objects500_error_model.py)</code> |
-| anything unmapped | <code>[RawError](cosmicjs_com/core/results.py)</code> |
+| 400, 401, 402, 404, 429, 500 | <code>[Error](cosmic/models/error.py)</code> |
+| anything unmapped | <code>[RawError](cosmic/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1530,7 +1455,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def delete_object(slug: str, object_id: str, *, trigger_webhook: bool | None = False, request_options: RequestOptionsOrDict | None = None) -> ApiResult[BucketsObjectsResponse, DeleteObjectErrorBody]</code></summary>
+<summary><code>def delete_object(slug: str, object_id: str, *, trigger_webhook: bool | None = False, request_options: RequestOptionsOrDict | None = None) -> ApiResult[MessageResponse, DeleteObjectErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1556,7 +1481,7 @@ Delete an Object from the Bucket. This is destructive and not reversible through
 result = client.objects.with_raw_response.delete_object("my-bucket", "5ff75368c2dfa81a91695cec")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type BucketsObjectsResponse
+        ...  # TODO: Handle 'payload' of type MessageResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteObjectErrorBody
 ```
@@ -1567,7 +1492,7 @@ match result:
 result = await async_client.objects.with_raw_response.delete_object("my-bucket", "5ff75368c2dfa81a91695cec")
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type BucketsObjectsResponse
+        ...  # TODO: Handle 'payload' of type MessageResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type DeleteObjectErrorBody
 ```
@@ -1585,7 +1510,7 @@ match result:
 | <code>slug</code> | <code>str</code> | The Bucket slug. Found under Bucket > Settings in the dashboard. |
 | <code>object_id</code> | <code>str</code> | The Object id. |
 | <code>trigger_webhook</code> | <code>bool \| None</code> | Set to `true` to fire the corresponding webhook for this action.<br>**Default**: <code>False</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmicjs_com/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmic/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1595,22 +1520,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](cosmicjs_com/core/results.py)&#91;[BucketsObjectsResponse](cosmicjs_com/models/buckets_objects_response.py), [DeleteObjectErrorBody](cosmicjs_com/errors/delete_object_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](cosmic/core/results.py)&#91;[MessageResponse](cosmic/models/message_response.py), [DeleteObjectErrorBody](cosmic/errors/delete_object_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[BucketsObjectsResponse](cosmicjs_com/models/buckets_objects_response.py)</code> -- The Object was deleted.
+**On `Success`**: `payload` is <code>[MessageResponse](cosmic/models/message_response.py)</code> -- The Object was deleted.
 
-**On `Failure`**: `error` is <code>[DeleteObjectErrorBody](cosmicjs_com/errors/delete_object_error.py)</code>
+**On `Failure`**: `error` is <code>[DeleteObjectErrorBody](cosmic/errors/delete_object_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 401 | <code>[BucketsObjects401ErrorModel](cosmicjs_com/models/buckets_objects401_error_model.py)</code> |
-| 402 | <code>[BucketsObjects402ErrorModel](cosmicjs_com/models/buckets_objects402_error_model.py)</code> |
-| 404 | <code>[BucketsObjects404ErrorModel](cosmicjs_com/models/buckets_objects404_error_model.py)</code> |
-| 429 | <code>[BucketsObjects429ErrorModel](cosmicjs_com/models/buckets_objects429_error_model.py)</code> |
-| 500 | <code>[BucketsObjects500ErrorModel](cosmicjs_com/models/buckets_objects500_error_model.py)</code> |
-| anything unmapped | <code>[RawError](cosmicjs_com/core/results.py)</code> |
+| 401, 402, 404, 429, 500 | <code>[Error](cosmic/models/error.py)</code> |
+| anything unmapped | <code>[RawError](cosmic/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1621,7 +1542,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def get_object(slug: str, object_id: str, *, read_key: str | None = None, preview_token: str | None = None, props: str | None = None, status: Status4VariantPumbdlOrStr | None = None, depth: int | None = 0, use_cache: bool | None = True, pretty: bool | None = False, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ObjectResponse, GetObjectErrorBody]</code></summary>
+<summary><code>def get_object(slug: str, object_id: str, *, read_key: str | None = None, preview_token: str | None = None, props: str | None = None, status: StatusAnyOrStr | None = StatusAny.PUBLISHED, depth: int | None = 0, use_cache: bool | None = True, pretty: bool | None = False, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ObjectResponse, GetObjectErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1682,11 +1603,11 @@ match result:
 | <code>read_key</code> | <code>str \| None</code> | The Bucket read key. Required unless the Bucket has no read key configured.<br>**Default**: <code>None</code> |
 | <code>preview_token</code> | <code>str \| None</code> | A short-lived JWT issued by the Cosmic dashboard (object editor > Preview). When present and valid, the request is treated as `status=any` so the latest draft is returned. Bound to one Bucket for one hour. Still requires `read_key`. Invalid or expired tokens return 401.<br>**Default**: <code>None</code> |
 | <code>props</code> | <code>str \| None</code> | Comma-separated list of properties to return, including nested metadata paths. Omit to return everything. Narrowing `props` is the main way to keep responses under the 6 MB response cap and to reduce latency.<br>**Default**: <code>None</code> |
-| <code>status</code> | <code>[Status4VariantPumbdlOrStr](cosmicjs_com/models/enums/status4_variant_pumbdl.py) \| None</code> | Which version of each Object to return. `any` returns the latest draft or published version.<br>**Default**: <code>None</code> |
+| <code>status</code> | <code>[StatusAnyOrStr](cosmic/models/enums/status_any.py) \| None</code> | Which version of each Object to return. `any` returns the latest draft or published version.<br>**Default**: <code>StatusAny.PUBLISHED</code> |
 | <code>depth</code> | <code>int \| None</code> | How many levels of Object Relationship Metafields to resolve into nested Objects. Circular references are rejected.<br>**Default**: <code>0</code> |
 | <code>use_cache</code> | <code>bool \| None</code> | Set to `false` to bypass the cache and read through to the database. Guarantees you see writes you just made, at the cost of higher latency.<br>**Default**: <code>True</code> |
 | <code>pretty</code> | <code>bool \| None</code> | Set to `true` to indent the JSON response for human reading. Increases response size.<br>**Default**: <code>False</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmicjs_com/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmic/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1696,23 +1617,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](cosmicjs_com/core/results.py)&#91;[ObjectResponse](cosmicjs_com/models/object_response.py), [GetObjectErrorBody](cosmicjs_com/errors/get_object_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](cosmic/core/results.py)&#91;[ObjectResponse](cosmic/models/object_response.py), [GetObjectErrorBody](cosmic/errors/get_object_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ObjectResponse](cosmicjs_com/models/object_response.py)</code> -- The requested Object.
+**On `Success`**: `payload` is <code>[ObjectResponse](cosmic/models/object_response.py)</code> -- The requested Object.
 
-**On `Failure`**: `error` is <code>[GetObjectErrorBody](cosmicjs_com/errors/get_object_error.py)</code>
+**On `Failure`**: `error` is <code>[GetObjectErrorBody](cosmic/errors/get_object_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[BucketsObjects400ErrorModel](cosmicjs_com/models/buckets_objects400_error_model.py)</code> |
-| 401 | <code>[BucketsObjects401ErrorModel](cosmicjs_com/models/buckets_objects401_error_model.py)</code> |
-| 402 | <code>[BucketsObjects402ErrorModel](cosmicjs_com/models/buckets_objects402_error_model.py)</code> |
-| 404 | <code>[BucketsObjects404ErrorModel](cosmicjs_com/models/buckets_objects404_error_model.py)</code> |
-| 429 | <code>[BucketsObjects429ErrorModel](cosmicjs_com/models/buckets_objects429_error_model.py)</code> |
-| 500 | <code>[BucketsObjects500ErrorModel](cosmicjs_com/models/buckets_objects500_error_model.py)</code> |
-| anything unmapped | <code>[RawError](cosmicjs_com/core/results.py)</code> |
+| 400, 401, 402, 404, 429, 500 | <code>[Error](cosmic/models/error.py)</code> |
+| anything unmapped | <code>[RawError](cosmic/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1723,7 +1639,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def list_objects(slug: str, *, read_key: str | None = None, preview_token: str | None = None, query: str | None = None, props: str | None = None, status: Status4VariantPumbdlOrStr | None = None, sort: str | None = "-order", limit: int | None = 1000, skip: int | None = 0, depth: int | None = 0, after: str | None = None, use_cache: bool | None = True, pretty: bool | None = False, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ObjectListResponse, ListObjectsErrorBody]</code></summary>
+<summary><code>def list_objects(slug: str, *, read_key: str | None = None, preview_token: str | None = None, query: str | None = None, props: str | None = None, status: StatusAnyOrStr | None = StatusAny.PUBLISHED, sort: str | None = "-order", limit: int | None = 1000, skip: int | None = 0, depth: int | None = 0, after: str | None = None, use_cache: bool | None = True, pretty: bool | None = False, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ObjectListResponse, ListObjectsErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1792,7 +1708,7 @@ match result:
 | <code>preview_token</code> | <code>str \| None</code> | A short-lived JWT issued by the Cosmic dashboard (object editor > Preview). When present and valid, the request is treated as `status=any` so the latest draft is returned. Bound to one Bucket for one hour. Still requires `read_key`. Invalid or expired tokens return 401.<br>**Default**: <code>None</code> |
 | <code>query</code> | <code>str \| None</code> | A URL-encoded JSON object used to filter results. Follows MongoDB comparison (`$eq`, `$gt`, `$gte`, `$lt`, `$lte`, `$in`, `$all`, `$ne`, `$nin`), evaluation (`$regex` with `$options`), and logical (`$and`, `$or`, `$not`, `$nor`) operators. Query Object Relationship Metafields by the related Object's `id`, not its `slug`.<br>**Default**: <code>None</code> |
 | <code>props</code> | <code>str \| None</code> | Comma-separated list of properties to return, including nested metadata paths. Omit to return everything. Narrowing `props` is the main way to keep responses under the 6 MB response cap and to reduce latency.<br>**Default**: <code>None</code> |
-| <code>status</code> | <code>[Status4VariantPumbdlOrStr](cosmicjs_com/models/enums/status4_variant_pumbdl.py) \| None</code> | Which version of each Object to return. `any` returns the latest draft or published version.<br>**Default**: <code>None</code> |
+| <code>status</code> | <code>[StatusAnyOrStr](cosmic/models/enums/status_any.py) \| None</code> | Which version of each Object to return. `any` returns the latest draft or published version.<br>**Default**: <code>StatusAny.PUBLISHED</code> |
 | <code>sort</code> | <code>str \| None</code> | Sort order. Prefix with `-` for descending. Sorting by `metadata.$key` requires that Metafield to be marked sortable under Object type > Settings, and is limited to two sortable Metafields per type.<br>**Default**: <code>"-order"</code> |
 | <code>limit</code> | <code>int \| None</code> | Maximum number of results to return.<br>**Default**: <code>1000</code> |
 | <code>skip</code> | <code>int \| None</code> | Offset pagination: number of results to skip. Use `after` instead for large collections. Only one of `skip` and `after` may be used.<br>**Default**: <code>0</code> |
@@ -1800,7 +1716,7 @@ match result:
 | <code>after</code> | <code>str \| None</code> | Cursor pagination: the `id` of the last Object from the previous page. Follows the current `sort` order with `id` as a tiebreaker, works with any `sort` except `random`, and is more efficient than large `skip` offsets. Only one of `skip` and `after` may be used.<br>**Default**: <code>None</code> |
 | <code>use_cache</code> | <code>bool \| None</code> | Set to `false` to bypass the cache and read through to the database. Guarantees you see writes you just made, at the cost of higher latency.<br>**Default**: <code>True</code> |
 | <code>pretty</code> | <code>bool \| None</code> | Set to `true` to indent the JSON response for human reading. Increases response size.<br>**Default**: <code>False</code> |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmicjs_com/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmic/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1810,24 +1726,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](cosmicjs_com/core/results.py)&#91;[ObjectListResponse](cosmicjs_com/models/object_list_response.py), [ListObjectsErrorBody](cosmicjs_com/errors/list_objects_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](cosmic/core/results.py)&#91;[ObjectListResponse](cosmic/models/object_list_response.py), [ListObjectsErrorBody](cosmic/errors/list_objects_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ObjectListResponse](cosmicjs_com/models/object_list_response.py)</code> -- The matching Objects.
+**On `Success`**: `payload` is <code>[ObjectListResponse](cosmic/models/object_list_response.py)</code> -- The matching Objects.
 
-**On `Failure`**: `error` is <code>[ListObjectsErrorBody](cosmicjs_com/errors/list_objects_error.py)</code>
+**On `Failure`**: `error` is <code>[ListObjectsErrorBody](cosmic/errors/list_objects_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[BucketsObjects400ErrorModel](cosmicjs_com/models/buckets_objects400_error_model.py)</code> |
-| 401 | <code>[BucketsObjects401ErrorModel](cosmicjs_com/models/buckets_objects401_error_model.py)</code> |
-| 402 | <code>[BucketsObjects402ErrorModel](cosmicjs_com/models/buckets_objects402_error_model.py)</code> |
-| 404 | <code>[BucketsObjects404ErrorModel](cosmicjs_com/models/buckets_objects404_error_model.py)</code> |
-| 413 | <code>[BucketsObjects413ErrorListObjects](cosmicjs_com/models/buckets_objects413_error_list_objects.py)</code> |
-| 429 | <code>[BucketsObjects429ErrorModel](cosmicjs_com/models/buckets_objects429_error_model.py)</code> |
-| 500 | <code>[BucketsObjects500ErrorModel](cosmicjs_com/models/buckets_objects500_error_model.py)</code> |
-| anything unmapped | <code>[RawError](cosmicjs_com/core/results.py)</code> |
+| 400, 401, 402, 404, 413, 429, 500 | <code>[Error](cosmic/models/error.py)</code> |
+| anything unmapped | <code>[RawError](cosmic/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1838,7 +1748,7 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 </details>
 
 <details>
-<summary><code>def update_object(slug: str, object_id: str, body: BucketsObjectsRequestUpdateObject | BucketsObjectsRequestUpdateObjectDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ObjectResponse, UpdateObjectErrorBody]</code></summary>
+<summary><code>def update_object(slug: str, object_id: str, body: ObjectUpdate | ObjectUpdateDict, *, request_options: RequestOptionsOrDict | None = None) -> ApiResult[ObjectResponse, UpdateObjectErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1862,7 +1772,7 @@ Update an Object in place. Only the properties you send are changed, and within 
 
 ```python
 result = client.objects.with_raw_response.update_object(
-    "my-bucket", "5ff75368c2dfa81a91695cec", BucketsObjectsRequestUpdateObject(title="New Title Edit")
+    "my-bucket", "5ff75368c2dfa81a91695cec", ObjectUpdate(title="New Title Edit")
 )
 match result:
     case Success(payload=payload):
@@ -1875,7 +1785,7 @@ match result:
 
 ```python
 result = await async_client.objects.with_raw_response.update_object(
-    "my-bucket", "5ff75368c2dfa81a91695cec", BucketsObjectsRequestUpdateObject(title="New Title Edit")
+    "my-bucket", "5ff75368c2dfa81a91695cec", ObjectUpdate(title="New Title Edit")
 )
 match result:
     case Success(payload=payload):
@@ -1896,8 +1806,8 @@ match result:
 | --- | --- | --- |
 | <code>slug</code> | <code>str</code> | The Bucket slug. Found under Bucket > Settings in the dashboard. |
 | <code>object_id</code> | <code>str</code> | The Object id. |
-| <code>body</code> | <code>[BucketsObjectsRequestUpdateObject](cosmicjs_com/models/buckets_objects_request_update_object.py) \| [BucketsObjectsRequestUpdateObjectDict](cosmicjs_com/models/buckets_objects_request_update_object.py)</code> | The request body. |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmicjs_com/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>body</code> | <code>[ObjectUpdate](cosmic/models/object_update.py) \| [ObjectUpdateDict](cosmic/models/object_update.py)</code> | The request body. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmic/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -1907,23 +1817,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](cosmicjs_com/core/results.py)&#91;[ObjectResponse](cosmicjs_com/models/object_response.py), [UpdateObjectErrorBody](cosmicjs_com/errors/update_object_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](cosmic/core/results.py)&#91;[ObjectResponse](cosmic/models/object_response.py), [UpdateObjectErrorBody](cosmic/errors/update_object_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[ObjectResponse](cosmicjs_com/models/object_response.py)</code> -- The updated Object.
+**On `Success`**: `payload` is <code>[ObjectResponse](cosmic/models/object_response.py)</code> -- The updated Object.
 
-**On `Failure`**: `error` is <code>[UpdateObjectErrorBody](cosmicjs_com/errors/update_object_error.py)</code>
+**On `Failure`**: `error` is <code>[UpdateObjectErrorBody](cosmic/errors/update_object_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 400 | <code>[BucketsObjects400ErrorModel](cosmicjs_com/models/buckets_objects400_error_model.py)</code> |
-| 401 | <code>[BucketsObjects401ErrorModel](cosmicjs_com/models/buckets_objects401_error_model.py)</code> |
-| 402 | <code>[BucketsObjects402ErrorModel](cosmicjs_com/models/buckets_objects402_error_model.py)</code> |
-| 404 | <code>[BucketsObjects404ErrorModel](cosmicjs_com/models/buckets_objects404_error_model.py)</code> |
-| 429 | <code>[BucketsObjects429ErrorModel](cosmicjs_com/models/buckets_objects429_error_model.py)</code> |
-| 500 | <code>[BucketsObjects500ErrorModel](cosmicjs_com/models/buckets_objects500_error_model.py)</code> |
-| anything unmapped | <code>[RawError](cosmicjs_com/core/results.py)</code> |
+| 400, 401, 402, 404, 429, 500 | <code>[Error](cosmic/models/error.py)</code> |
+| anything unmapped | <code>[RawError](cosmic/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -1935,10 +1840,10 @@ Mapped in first-match order -- an earlier row wins over a later range that also 
 
 ## StatusApi
 
-> Source: [StatusApi](cosmicjs_com/apis/status_api.py)
+> Source: [StatusApi](cosmic/apis/status_api.py)
 
 <details>
-<summary><code>def get_open_api_spec(*, request_options: RequestOptionsOrDict | None = None) -> ApiResult[OpenapiJsonResponseGetOpenApiSpec, GetOpenApiSpecErrorBody]</code></summary>
+<summary><code>def get_open_api_spec(*, request_options: RequestOptionsOrDict | None = None) -> ApiResult[OpenapiJsonResponse, GetOpenApiSpecErrorBody]</code></summary>
 
 <dl>
 <dd>
@@ -1964,7 +1869,7 @@ Retrieve the machine-readable description of this API. Requires no authenticatio
 result = client.status_api.with_raw_response.get_open_api_spec()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type OpenapiJsonResponseGetOpenApiSpec
+        ...  # TODO: Handle 'payload' of type OpenapiJsonResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetOpenApiSpecErrorBody
 ```
@@ -1975,7 +1880,7 @@ match result:
 result = await async_client.status_api.with_raw_response.get_open_api_spec()
 match result:
     case Success(payload=payload):
-        ...  # TODO: Handle 'payload' of type OpenapiJsonResponseGetOpenApiSpec
+        ...  # TODO: Handle 'payload' of type OpenapiJsonResponse
     case Failure(error=error):
         ...  # TODO: Handle 'error' of type GetOpenApiSpecErrorBody
 ```
@@ -1990,7 +1895,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmicjs_com/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmic/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2000,18 +1905,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](cosmicjs_com/core/results.py)&#91;[OpenapiJsonResponseGetOpenApiSpec](cosmicjs_com/models/openapi_json_response_get_open_api_spec.py), [GetOpenApiSpecErrorBody](cosmicjs_com/errors/get_open_api_spec_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](cosmic/core/results.py)&#91;[OpenapiJsonResponse](cosmic/models/openapi_json_response.py), [GetOpenApiSpecErrorBody](cosmic/errors/get_open_api_spec_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[OpenapiJsonResponseGetOpenApiSpec](cosmicjs_com/models/openapi_json_response_get_open_api_spec.py)</code> -- The OpenAPI 3.1 document describing this API.
+**On `Success`**: `payload` is <code>[OpenapiJsonResponse](cosmic/models/openapi_json_response.py)</code> -- The OpenAPI 3.1 document describing this API.
 
-**On `Failure`**: `error` is <code>[GetOpenApiSpecErrorBody](cosmicjs_com/errors/get_open_api_spec_error.py)</code>
+**On `Failure`**: `error` is <code>[GetOpenApiSpecErrorBody](cosmic/errors/get_open_api_spec_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 500 | <code>[OpenapiJson500ErrorGetOpenApiSpec](cosmicjs_com/models/openapi_json500_error_get_open_api_spec.py)</code> |
-| anything unmapped | <code>[RawError](cosmicjs_com/core/results.py)</code> |
+| 500 | <code>[Error](cosmic/models/error.py)</code> |
+| anything unmapped | <code>[RawError](cosmic/core/results.py)</code> |
 
 </dd>
 </dl>
@@ -2074,7 +1979,7 @@ match result:
 
 | Name | Type | Description |
 | --- | --- | --- |
-| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmicjs_com/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
+| <code>request_options</code> | <code>[RequestOptionsOrDict](cosmic/core/request_options.py) \| None</code> | Per-call overrides for this one request, such as a timeout, extra headers, or its retry count and statuses. |
 
 </dd>
 </dl>
@@ -2084,18 +1989,18 @@ match result:
 <dl>
 <dd>
 
-**Returns**: <code>[ApiResult](cosmicjs_com/core/results.py)&#91;[StatusResponse](cosmicjs_com/models/status_response.py), [GetStatusErrorBody](cosmicjs_com/errors/get_status_error.py)&#93;</code>
+**Returns**: <code>[ApiResult](cosmic/core/results.py)&#91;[StatusResponse](cosmic/models/status_response.py), [GetStatusErrorBody](cosmic/errors/get_status_error.py)&#93;</code>
 
-**On `Success`**: `payload` is <code>[StatusResponse](cosmicjs_com/models/status_response.py)</code> -- The API is reachable.
+**On `Success`**: `payload` is <code>[StatusResponse](cosmic/models/status_response.py)</code> -- The API is reachable.
 
-**On `Failure`**: `error` is <code>[GetStatusErrorBody](cosmicjs_com/errors/get_status_error.py)</code>
+**On `Failure`**: `error` is <code>[GetStatusErrorBody](cosmic/errors/get_status_error.py)</code>
 
 Mapped in first-match order -- an earlier row wins over a later range that also covers the status:
 
 | Status | `error` is |
 | --- | --- |
-| 500 | <code>[Status500ErrorGetStatus](cosmicjs_com/models/status500_error_get_status.py)</code> |
-| anything unmapped | <code>[RawError](cosmicjs_com/core/results.py)</code> |
+| 500 | <code>[Error](cosmic/models/error.py)</code> |
+| anything unmapped | <code>[RawError](cosmic/core/results.py)</code> |
 
 </dd>
 </dl>

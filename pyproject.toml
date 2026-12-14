@@ -1,7 +1,7 @@
 [project]
-name = "cosmicjs-com"
+name = "cosmic"
 version = "3.0.0"
-description = "The official Python library for the Cosmicjs Com API"
+description = "The official Python library for the Cosmic API"
 authors = [
     { name = "Cosmic Support", email = "support@cosmicjs.com" },
 ]
@@ -50,7 +50,7 @@ build-backend = "poetry.core.masonry.api"
 
 
 [tool.poetry]
-packages = [{ include = "cosmicjs_com" }]
+packages = [{ include = "cosmic" }]
 
 
 [tool.ruff]
@@ -67,7 +67,7 @@ ignore = [
 
 [tool.mypy]
 python_version = "3.10"         # the supported floor, not whichever interpreter is local
-files = ["cosmicjs_com"]
+files = ["cosmic"]
 strict = true
 warn_unreachable = true
 enable_error_code = ["redundant-expr", "truthy-bool", "ignore-without-code", "possibly-undefined"]
